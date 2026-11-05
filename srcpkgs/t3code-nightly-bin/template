@@ -1,6 +1,6 @@
 # Template file for 't3code-nightly-bin'
 pkgname=t3code-nightly-bin
-version=0.1.8.nightly.20261105.4218
+version=0.1.8.nightly.20261105.4234
 revision=1
 archs="x86_64 aarch64"
 hostmakedepends="bsdtar"
@@ -15,8 +15,8 @@ conflicts="t3code>=0 t3code-bin>=0"
 nostrip=yes
 nopie=yes
 noshlibprovides=yes
-amd64_checksum=3d863aee515a917ec24db5787752a4f59d9291a95c87ecf8d16e6f8ca1ce21eb
-arm64_checksum=583fd44cb48b363885033ad314b3f16058d190b3cfef89118e2a840ba0672da2
+amd64_checksum=414a865d4817cb21cc65a1054ea21029e7f62f48e4b0fadd4b2c26f2b5b21073
+arm64_checksum=3806a0369bafaa684aaae4e28476e41e22a550747ceb087bf57fadbefb1b76fc
 
 case "$XBPS_TARGET_MACHINE" in
 x86_64) _deb_arch=amd64; _deb_checksum=$amd64_checksum; _other_arch=arm64 ;;
