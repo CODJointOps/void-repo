@@ -1,6 +1,6 @@
 # Template file for 'rustdesk'
 pkgname=rustdesk
-version=1.5.1
+version=1.5.3
 revision=1
 archs="x86_64 aarch64"
 hostmakedepends="tar xz"
@@ -17,11 +17,11 @@ nostrip=yes
 case "${XBPS_TARGET_MACHINE}" in
 x86_64*)
 	_upstream_arch=x86_64
-	_checksum=b5d682ad90cb7571ecbdbf26eef58d3c4514e726a74ef6d08ce3f0b114ef0bd9
+	_checksum=81096d2f65fd43352540c351bca15bb0712a2a6f9efa4c95e9fff25cb97b3b81
 	;;
 aarch64*)
 	_upstream_arch=aarch64
-	_checksum=d1471ed916dc21e3ae3965f936c51944e1f2635a6d521fcc4663486696018465
+	_checksum=fa85e8d3ccd45e2e303c2d1359af5dc51aa93d880e39ba47c9b04bfabd82ae19
 	;;
 *)
 	broken="No distfiles available for this target"
