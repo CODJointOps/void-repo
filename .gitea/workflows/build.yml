@@ -58,7 +58,7 @@ jobs:
           sed -i "s|https://repo-default.voidlinux.org|$MIRROR|g" /etc/xbps.d/*-repository-*.conf
           # Persistent package cache, one dir per native arch (glibc vs musl).
           echo "cachedir=/void-cache/xbps/$(xbps-uhelper arch)" > /etc/xbps.d/00-cachedir.conf
-          xbps-install -Syu xbps && xbps-install -yu && xbps-install -y sudo bash curl git git-lfs
+          xbps-install -Syu xbps && xbps-install -yu && xbps-install -y sudo bash curl git git-lfs jq
           # Drop superseded package versions from the persistent cache.
           xbps-remove -Oy || true
           useradd -G xbuilder -M builder
@@ -1118,11 +1118,36 @@ jobs:
           push_lfs_objects_with_retry
           push_with_retry
 
-      # Publishing above still ships whatever did build; this only makes a
-      # failed package turn the run red. Without it Hyprland sat unbuilt for
+      # Publishing above still ships whatever did build; this step keeps one
+      # open issue per arch listing what failed (closed again once everything
+      # builds) and turns the run red. Without it Hyprland sat unbuilt for
       # weeks behind a green badge (Nov 2026).
-      - name: Fail if any package failed to build
-        if: ${{ always() && steps.build_step.outputs.failed != '' }}
+      - name: Report build failures
+        if: ${{ always() && steps.build_step.outcome == 'success' }}
+        env:
+          FAILED: ${{ steps.build_step.outputs.failed }}
+          ARCH: ${{ matrix.config.arch }}
+          RUN_URL: ${{ gitea.server_url }}/${{ gitea.repository }}/actions/runs/${{ gitea.run_id }}
+          API: ${{ gitea.server_url }}/api/v1/repos/${{ gitea.repository }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "::error::Failed packages: ${{ steps.build_step.outputs.failed }}"
-          exit 1
+          title="Build failures (${ARCH})"
+          api() { curl -sf -H "Authorization: token ${TOKEN}" -H 'Content-Type: application/json' "$@"; }
+          num=$(api "${API}/issues?state=open&type=issues&limit=50" \
+              | jq -r --arg t "$title" '[.[] | select(.title == $t)][0].number // empty') \
+              || echo "::warning::could not list issues"
+          if [ -n "$FAILED" ]; then
+              body=$(printf 'Failed: `%s`\n\nRun: %s' "$FAILED" "$RUN_URL")
+              if [ -n "$num" ]; then
+                  api -X POST "${API}/issues/${num}/comments" -d "$(jq -n --arg b "$body" '{body:$b}')" >/dev/null \
+                      || echo "::warning::could not comment on issue #${num}"
+              else
+                  api -X POST "${API}/issues" -d "$(jq -n --arg t "$title" --arg b "$body" '{title:$t,body:$b}')" >/dev/null \
+                      || echo "::warning::could not open an issue"
+              fi
+              echo "::error::Failed packages: ${FAILED}"
+              exit 1
+          elif [ -n "$num" ]; then
+              api -X POST "${API}/issues/${num}/comments" -d "$(jq -n --arg b "All packages built: ${RUN_URL}" '{body:$b}')" >/dev/null || true
+              api -X PATCH "${API}/issues/${num}" -d '{"state":"closed"}' >/dev/null || true
+          fi
