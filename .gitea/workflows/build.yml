@@ -1117,3 +1117,12 @@ jobs:
           git commit -m "binpkg(${RESULT_NAME}): refresh repository snapshot"
           push_lfs_objects_with_retry
           push_with_retry
+
+      # Publishing above still ships whatever did build; this only makes a
+      # failed package turn the run red. Without it Hyprland sat unbuilt for
+      # weeks behind a green badge (Nov 2026).
+      - name: Fail if any package failed to build
+        if: ${{ always() && steps.build_step.outputs.failed != '' }}
+        run: |
+          echo "::error::Failed packages: ${{ steps.build_step.outputs.failed }}"
+          exit 1
