@@ -1,7 +1,7 @@
 # Template file for 't3code-nightly-bin'
 pkgname=t3code-nightly-bin
 version=0.1.10.nightly.20261114.4695
-revision=3
+revision=4
 archs="x86_64 aarch64"
 hostmakedepends="bsdtar"
 depends="alsa-lib at-spi2-core gtk+3 libgbm libnotify libsecret libXScrnSaver
@@ -40,7 +40,8 @@ do_install() {
 	find "$modules" -type f \( -name '*.node' -o -name '*.so*' -o -perm -u+x \) -print0 |
 	while IFS= read -r -d '' _f; do
 		readelf -h "$_f" >/dev/null 2>&1 || continue
-		if readelf -d "$_f" | grep -q 'libc\.musl' ||
+		# musl libs need libc.musl-<arch>.so.1 or bare libc.so; glibc never does.
+		if readelf -d "$_f" | grep -Eq '\[(libc\.musl[^]]*|libc\.so)\]' ||
 			! readelf -h "$_f" | grep -q "Machine:.*$_elf_machine"; then
 			rm -f "$_f"
 		fi
