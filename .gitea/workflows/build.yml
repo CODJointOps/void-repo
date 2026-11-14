@@ -603,10 +603,13 @@ jobs:
                   repository=$MIRROR/current/musl
                   ;;
           esac
+          # Download only: if the compiler is already installed, xbps-src skips
+          # cross-vpkg-dummy, so target libgcc lands in the sysroot and its
+          # removal deletes the toolchain's libgcc_s.so.
           sudo -Eu builder timeout 20m xbps-install \
               -c "$PWD/hostdir/repocache-$BOOTSTRAP" \
               -r "$PWD/masterdir-$BOOTSTRAP" \
-              -i -R "$repository" -Sy "cross-$triplet"
+              -i -R "$repository" -SyD "cross-$triplet"
 
       - name: Build
         id: build_step
