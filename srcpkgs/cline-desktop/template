@@ -1,7 +1,7 @@
 # Template file for 'cline-desktop'
 pkgname=cline-desktop
 version=0.0.49
-revision=2
+revision=3
 archs="x86_64"
 hostmakedepends="ImageMagick tar"
 depends="desktop-file-utils gtk+3 hicolor-icon-theme libayatana-appindicator
@@ -30,8 +30,9 @@ do_install() {
 	vcopy usr/lib/Cline usr/lib
 
 	# The app resolves its sidecar next to its own binary, so both stay in bin.
-	vbin usr/bin/cline-app
-	vbin usr/bin/cline-cli
+	# Copy the whole dir: upstream renamed the sidecar once (code-sidecar ->
+	# cline-cli) and naming each file broke the build.
+	vcopy usr/bin usr
 
 	# The aarch64 helper is dead weight in an x86_64 package and makes the
 	# shlib scan resolve against a loader that is not installed.
