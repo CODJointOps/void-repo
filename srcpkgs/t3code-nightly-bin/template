@@ -1,7 +1,7 @@
 # Template file for 't3code-nightly-bin'
 pkgname=t3code-nightly-bin
 version=0.1.10.nightly.20261114.4695
-revision=2
+revision=3
 archs="x86_64 aarch64"
 hostmakedepends="bsdtar"
 depends="alsa-lib at-spi2-core gtk+3 libgbm libnotify libsecret libXScrnSaver
@@ -19,8 +19,8 @@ amd64_checksum=458044322561c2e921675bdb6c708d81f74253a39170da6d7c90c3c52f05ef7f
 arm64_checksum=aebbd3f723ded413b650427c7ef290c799bf50beb94b887b0bc709a253f4e3a3
 
 case "$XBPS_TARGET_MACHINE" in
-x86_64) _deb_arch=amd64; _deb_checksum=$amd64_checksum; _other_arch=arm64 ;;
-aarch64) _deb_arch=arm64; _deb_checksum=$arm64_checksum; _other_arch=x64 ;;
+x86_64) _deb_arch=amd64; _deb_checksum=$amd64_checksum; _elf_machine=X86-64 ;;
+aarch64) _deb_arch=arm64; _deb_checksum=$arm64_checksum; _elf_machine=AArch64 ;;
 esac
 _upstream_version="${version/.nightly./-nightly.}"
 distfiles="https://github.com/pingdotgg/t3code/releases/download/v${_upstream_version}/T3-Code-${_upstream_version}-${_deb_arch}.deb
@@ -34,10 +34,17 @@ do_install() {
 	# XBPS owns updates; the upstream feed would try to install Debian packages.
 	rm "$DESTDIR/opt/T3 Code (Nightly)/resources/app-update.yml"
 	local modules="$DESTDIR/opt/T3 Code (Nightly)/resources/app.asar.unpacked/node_modules"
-	# Upstream ships unused musl and foreign node-pty prebuilds in glibc packages
-	# (koffi names its musl dir musl_x64, not *-musl).
-	find "$modules" -name '*musl*' -prune -exec rm -rf {} +
-	rm -rf "$modules/node-pty/prebuilds/linux-$_other_arch"
+	# Upstream bundles native prebuilds for musl and other CPUs under names that
+	# change between releases; drop by ELF content so the shlib scan never sees them.
+	local _f
+	find "$modules" -type f \( -name '*.node' -o -name '*.so*' -o -perm -u+x \) -print0 |
+	while IFS= read -r -d '' _f; do
+		readelf -h "$_f" >/dev/null 2>&1 || continue
+		if readelf -d "$_f" | grep -q 'libc\.musl' ||
+			! readelf -h "$_f" | grep -q "Machine:.*$_elf_machine"; then
+			rm -f "$_f"
+		fi
+	done
 	vcopy usr/share/icons /usr/share
 	vinstall usr/share/applications/t3code.desktop 644 usr/share/applications t3code-nightly.desktop
 	vsed -i 's|^Exec=.*|Exec=t3code-nightly %U|' "$DESTDIR/usr/share/applications/t3code-nightly.desktop"
