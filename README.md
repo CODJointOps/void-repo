@@ -99,3 +99,4 @@ On first refresh, accept the repo signing key prompt.
 | `element-desktop` | `x86_64` |
 | `nsis` | `x86_64` |
 | `rustdesk` | `x86_64`, `aarch64` (glibc) |
+| `sentry-cli` | `x86_64`, `aarch64` |
