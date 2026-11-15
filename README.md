@@ -100,3 +100,4 @@ On first refresh, accept the repo signing key prompt.
 | `nsis` | `x86_64` |
 | `rustdesk` | `x86_64`, `aarch64` (glibc) |
 | `sentry-cli` | `x86_64`, `aarch64` |
+| `sentry-cli` | `x86_64`, `aarch64` |
