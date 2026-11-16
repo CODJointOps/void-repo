@@ -1,0 +1,31 @@
+# Template file for 'sentry-cli'
+pkgname=sentry-cli
+version=3.8.2
+revision=1
+archs="x86_64 aarch64"
+short_desc="Command-line utility for Sentry-compatible servers"
+maintainer="Wizzard <rich@bandaholics.cash>"
+license="FSL-1.1-MIT"
+homepage="https://github.com/getsentry/sentry-cli"
+
+case "$XBPS_TARGET_MACHINE" in
+	x86_64)
+		_arch=x86_64
+		_checksum=c958865f9d4000183509ea21b1f04925d5390de6d8d87386b9e69f2b305070c3
+		;;
+	aarch64)
+		_arch=aarch64
+		_checksum=b6e49fca868a36d20da2ada1832a0ce2f9ac7012c128207518b09d6b6c991f4d
+		;;
+esac
+
+distfiles="https://github.com/getsentry/sentry-cli/releases/download/${version}/sentry-cli-Linux-${_arch}>sentry-cli
+ https://raw.githubusercontent.com/getsentry/sentry-cli/${version}/LICENSE>sentry-cli-LICENSE"
+checksum="${_checksum}
+ f8171b7a645bca1eff1e69f911dc4c1fa93bf92a2f7d4d7fa24b4b7660c33041"
+skip_extraction="sentry-cli sentry-cli-LICENSE"
+
+do_install() {
+	vbin "${XBPS_SRCDISTDIR}/${pkgname}-${version}/sentry-cli"
+	vlicense "${XBPS_SRCDISTDIR}/${pkgname}-${version}/sentry-cli-LICENSE" LICENSE
+}
