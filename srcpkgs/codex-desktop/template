@@ -1,6 +1,6 @@
 # Template file for 'codex-desktop'
 pkgname=codex-desktop
-version=26.1111.21308
+version=26.1111.71025
 revision=1
 archs="x86_64 aarch64"
 hostmakedepends="ImageMagick tar xz"
@@ -24,12 +24,12 @@ case "${XBPS_TARGET_MACHINE}" in
 x86_64)
 	_deb_arch=amd64
 	_prebuild_keep="x64"
-	checksum=4b443bc557350a1b193bc2f1bae207c9ea3c9fb5d94f7c94a5d3dbaa8b552352
+	checksum=8197424cbcea3a7c0d445a544eaa6b99df8b8ef8b1d182e2b743f702753c7a70
 	;;
 aarch64)
 	_deb_arch=arm64
 	_prebuild_keep="arm64"
-	checksum=c5c5aa090968ef7a28b27caed3d03374889d7c8250768814eb4cae5d9b9d9a25
+	checksum=55d861fb4c8d1b54033e4d4178f344f0b9247352bf80290420f44d15dec4a2ba
 	;;
 *)
 	broken="No distfiles available for this target"
