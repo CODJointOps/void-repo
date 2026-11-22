@@ -1,7 +1,7 @@
 # Template file for 'cline-desktop'
 pkgname=cline-desktop
-version=0.0.49
-revision=3
+version=0.0.50
+revision=1
 archs="x86_64"
 hostmakedepends="ImageMagick tar"
 depends="desktop-file-utils gtk+3 hicolor-icon-theme libayatana-appindicator
@@ -14,7 +14,7 @@ changelog="https://github.com/cline/cline/releases"
 # Upstream publishes macOS and Windows only, so the distfile is a Linux build of
 # the same tag made by this package's own CI.
 distfiles="https://git.deadzone.lol/Wizzard/cline-desktop-void/releases/download/v${version}/cline-desktop-${version}-x86_64.deb"
-checksum=4d68dd3d7598644486fcd0de053e32b7de53a92f6b121564da3f28955569f82e
+checksum=8ce558225d6959dd342ca61e2e7e01d8db9fb26e1580c4e3fde9ffd5c0097f9f
 # cline-cli is a Bun single-file executable: its JavaScript payload is
 # appended to the ELF, and strip discards it.
 nostrip=yes
