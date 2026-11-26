@@ -43,10 +43,12 @@ jobs:
       max-parallel: 1
       matrix:
         config:
-          - { arch: x86_64,       host: x86_64,      libc: glibc, test: 1 }
-          - { arch: aarch64,      host: x86_64,      libc: glibc, test: 0 }
-          - { arch: x86_64-musl,  host: x86_64-musl, libc: musl,  test: 1 }
-          - { arch: aarch64-musl, host: x86_64-musl, libc: musl,  test: 0 }
+          # Gitea runs matrix jobs sorted by their printed config, not in this
+          # order (aarch64 went first until Nov 2026); _order sorts first.
+          - { _order: 1, arch: x86_64,       host: x86_64,      libc: glibc, test: 1 }
+          - { _order: 2, arch: aarch64,      host: x86_64,      libc: glibc, test: 0 }
+          - { _order: 3, arch: x86_64-musl,  host: x86_64-musl, libc: musl,  test: 1 }
+          - { _order: 4, arch: aarch64-musl, host: x86_64-musl, libc: musl,  test: 0 }
 
     permissions:
       contents: write
