@@ -1,0 +1,22 @@
+name: health
+
+on:
+  schedule:
+    # after the package repos' update bots (12:00 UTC) and sync (12:30 UTC)
+    - cron: '30 13 * * *'
+  workflow_dispatch:
+
+jobs:
+  health:
+    name: Check update bots and sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open or close CI issues
+        env:
+          API: ${{ gitea.server_url }}/api/v1/repos/${{ gitea.repository }}
+          SERVER: ${{ gitea.server_url }}
+          OWNER: ${{ gitea.repository_owner }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          READ_TOKEN: ${{ secrets.ACCESS_GIT }}
+        run: ./.gitea/health.sh
