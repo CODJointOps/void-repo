@@ -1,0 +1,2 @@
+site="https://sourceforge.net/projects/nsis/rss?path=/NSIS%203"
+pattern='nsis-\K[\d.]+(?=-src\.tar)'

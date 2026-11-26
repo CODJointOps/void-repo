@@ -1,0 +1,2 @@
+site="https://codeberg.org/api/v1/repos/librewolf/bsys6/releases?limit=10"
+pattern='"tag_name":"\K[\d.]+(?=-)'

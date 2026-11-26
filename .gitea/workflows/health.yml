@@ -20,3 +20,24 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           READ_TOKEN: ${{ secrets.ACCESS_GIT }}
         run: ./.gitea/health.sh
+
+  outdated:
+    name: Check packages against upstream
+    runs-on: ubuntu-latest
+    # Void image for xbps-src; not void-heavy, which queues behind builds.
+    container:
+      image: ghcr.io/void-linux/void-glibc-full:20250616R1
+    steps:
+      - name: Open, update or close the outdated-packages issue
+        env:
+          API: ${{ gitea.server_url }}/api/v1/repos/${{ gitea.repository }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # same mirror as build.yml; repo-default refused connections in Nov 2026
+          MIRROR: https://mirrors.summithq.com/voidlinux
+        run: |
+          mkdir -p /etc/xbps.d && cp /usr/share/xbps.d/*-repository-*.conf /etc/xbps.d/
+          sed -i "s|https://repo-default.voidlinux.org|$MIRROR|g" /etc/xbps.d/*-repository-*.conf
+          xbps-install -Syu xbps && xbps-install -y bash curl git jq
+          git clone --depth 1 "https://git.deadzone.lol/${{ gitea.repository }}.git" extra
+          git clone --depth 1 https://github.com/void-linux/void-packages.git void-packages
+          cd extra && ./.gitea/outdated.sh ../void-packages

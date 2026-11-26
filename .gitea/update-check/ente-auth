@@ -1,0 +1,2 @@
+site="https://github.com/ente/ente/info/refs?service=git-upload-pack"
+pattern='refs/tags/auth-v\K[\d.]+$'

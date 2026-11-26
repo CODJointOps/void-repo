@@ -1,0 +1,2 @@
+site="https://github.com/zen-browser/desktop/info/refs?service=git-upload-pack"
+pattern='refs/tags/\K[\d.]+b?$'
