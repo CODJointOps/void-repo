@@ -1,10 +1,13 @@
 pkgname=unityhub
-version=3.21.2
+version=4.0.2
 revision=1
 archs="x86_64"
 hostmakedepends="tar zstd"
-depends="ca-certificates desktop-file-utils glib gnupg hicolor-icon-theme libdrm
- libnotify libsecret libuuid libXScrnSaver libXtst tar unzip xdg-utils zip"
+# 4.x is a native app, not Electron; these are the libraries it dlopens or
+# links (vulkan, wayland, libsecret and openssl are loaded at runtime).
+depends="ca-certificates desktop-file-utils fontconfig gnupg hicolor-icon-theme
+ libsecret libssl3 libxcb libxkbcommon libxkbcommon-x11 tar unzip vulkan-loader
+ wayland xdg-utils zip"
 short_desc="Official Unity Hub"
 maintainer="Wizzard <rich@bandaholics.cash>"
 license="custom:Unity-Terms-of-Service"
@@ -17,7 +20,7 @@ lib32disabled=yes
 
 _debfile="UnityHubSetup-${version}-amd64.deb"
 distfiles="https://hub.unity3d.com/linux/repos/deb/pool/main/u/unity/unityhub_amd64/${_debfile}"
-checksum=d3ee77a9fb40cdb5e2233b5db71471fa57dc433f7d3cb663a00396c7c6529413
+checksum=ce784d80cce5117b387c96310d3322327a54d5e6fc4dba1c1874f179d341082c
 
 do_extract() {
 	ar x "${XBPS_SRCDISTDIR}/${pkgname}-${version}/${_debfile}"
@@ -27,6 +30,7 @@ do_extract() {
 do_install() {
 	vmkdir usr/lib
 	vcopy usr/lib/unityhub usr/lib
+	vcopy usr/lib/unityhub-native usr/lib
 
 	vmkdir usr/bin
 	ln -s ../lib/unityhub/unityhub "${DESTDIR}/usr/bin/unityhub"
