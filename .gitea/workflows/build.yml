@@ -1130,7 +1130,8 @@ jobs:
         env:
           FAILED: ${{ steps.build_step.outputs.failed }}
           ARCH: ${{ matrix.config.arch }}
-          RUN_URL: ${{ gitea.server_url }}/${{ gitea.repository }}/actions/runs/${{ gitea.run_id }}
+          # gitea.server_url is the runner-internal address (127.0.0.1:3001); links need the public one
+          RUN_URL: https://git.deadzone.lol/${{ gitea.repository }}/actions/runs/${{ gitea.run_id }}
           API: ${{ gitea.server_url }}/api/v1/repos/${{ gitea.repository }}
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

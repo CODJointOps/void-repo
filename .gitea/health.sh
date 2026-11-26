@@ -37,7 +37,7 @@ for repo in $repos; do
     runs=$( { get "${SERVER}/api/v1/repos/${OWNER}/${repo}/actions/runs?limit=50&page=1" "$READ_TOKEN" \
               && get "${SERVER}/api/v1/repos/${OWNER}/${repo}/actions/runs?limit=50&page=2" "$READ_TOKEN"; } \
             | jq -s '[.[].workflow_runs[]?]') || {
-        printf '%s\tcould not read its Actions runs\t%s\n' "$repo" "${SERVER}/${OWNER}/${repo}/actions" >> "$found"
+        printf '%s\tcould not read its Actions runs\t%s\n' "$repo" "https://git.deadzone.lol/${OWNER}/${repo}/actions" >> "$found"
         continue
     }
     printf '%s' "$runs" | broken "$repo" >> "$found"
