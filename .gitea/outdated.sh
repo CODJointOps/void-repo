@@ -27,7 +27,12 @@ check() {
     name=$(sed -n 's/^pkgname=//p' "srcpkgs/$1/template" | head -n1)
     cur=$(sed -n 's/^version=//p' "srcpkgs/$1/template" | head -n1)
     out=$(cd "$VP" && XBPS_UPDATE_CHECK_VERBOSE=1 ./xbps-src update-check "$1" 2>&1) || true
-    case "$out" in *"update-check DISABLED"*) return 0 ;; esac
+    case "$out" in
+        *"update-check DISABLED"*) return 0 ;;
+        # xbps-src itself failed (it refuses to run as root, for one); stop
+        # instead of reporting every package as unchecked
+        *ERROR:*) printf '%s\n' "$out" >&2; exit 1 ;;
+    esac
     new=$(printf '%s\n' "$out" | sed -n "s/^${name}-${cur} -> ${name}-//p" | tail -n1)
     if [ -n "$new" ]; then
         printf 'behind\t- `%s` %s -> %s\n' "$1" "$cur" "$new"

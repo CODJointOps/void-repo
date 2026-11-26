@@ -40,4 +40,6 @@ jobs:
           xbps-install -Syu xbps && xbps-install -y bash curl git jq
           git clone --depth 1 "https://git.deadzone.lol/${{ gitea.repository }}.git" extra
           git clone --depth 1 https://github.com/void-linux/void-packages.git void-packages
-          cd extra && ./.gitea/outdated.sh ../void-packages
+          # xbps-src refuses to run as root
+          useradd -M builder && chown -R builder extra void-packages
+          cd extra && HOME=/tmp setpriv --reuid builder --regid builder --clear-groups ./.gitea/outdated.sh ../void-packages
