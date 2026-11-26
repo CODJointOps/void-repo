@@ -1,6 +1,6 @@
 # Template file for 'nsis'
 pkgname=nsis
-version=3.11
+version=3.13
 revision=1
 wrksrc="nsis-${version}-src"
 only_for_archs="x86_64"
@@ -11,7 +11,7 @@ maintainer="Wizzard <noreply@deadzone.lol>"
 license="Zlib, bzip2-1.0.6, CPL-1.0"
 homepage="https://nsis.sourceforge.io/"
 distfiles="${SOURCEFORGE_SITE}/nsis/NSIS%203/${version}/nsis-${version}-src.tar.bz2"
-checksum=19e72062676ebdc67c11dc032ba80b979cdbffd3886c60b04bb442cdd401ff4b
+checksum=a8ffe024602d46b6d766f9e1ce30c324ad2a24daeacd3efc2642d436a0c157ac
 nocross=yes
 nostrip_files="/usr/share/nsis/*"
 
