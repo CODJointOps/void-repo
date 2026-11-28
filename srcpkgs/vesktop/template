@@ -1,13 +1,13 @@
 pkgname=vesktop
-version=1.7.0
+version=1.7.2
 revision=1
 archs="x86_64 aarch64"
 short_desc="Custom Discord desktop client"
 maintainer="Wizzard <rich@bandaholics.cash>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/Vencord/Vesktop"
-amd64_checksum=ddddd9b50d3075ff2e9f298605fe1a90aec7dc9804ae0bfeea1f55ab7928850d
-arm64_checksum=b4e5cc504e333a4dc8625a3696ce3b9bfe5b55851b1f2cb7b137919ddb17864b
+amd64_checksum=a7cf16d453d26d3401350c27b8d34d8e35a0af68027df95139750b8b7c9e3df9
+arm64_checksum=ed80584e9525d8e1a464e2dec54573a9fee1a1b7d9ae2e8dfc844749eb88ad23
 
 _deb_arch=
 _deb_checksum=
