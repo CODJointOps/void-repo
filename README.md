@@ -62,7 +62,9 @@ On first refresh, accept the repo signing key prompt.
 |---|---|
 | `aquamarine` | `all` |
 | `bitwarden` | `x86_64` |
+| `brave-bin` | `x86_64` |
 | `claude-desktop` | `x86_64` |
+| `code-minimap` | `x86_64` |
 | `dz-voice` | `x86_64` |
 | `ente-auth` | `x86_64` (`only_for_archs`) |
 | `glaze` | `all` |
@@ -84,8 +86,10 @@ On first refresh, accept the repo signing key prompt.
 | `hyprutils` | `all` |
 | `hyprwayland-scanner` | `all` |
 | `hyprwire` | `all` |
+| `ip-lookup` | `all` |
 | `libspng` | `all` |
 | `mahher` | `x86_64` |
+| `mysterium-vpn-desktop` | `x86_64` |
 | `mullvad-browser` | `x86_64` |
 | `mullvad-vpn` | `x86_64` |
 | `sdbus-cpp` | `all` |
