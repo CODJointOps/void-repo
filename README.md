@@ -63,14 +63,19 @@ On first refresh, accept the repo signing key prompt.
 | `aquamarine` | `all` |
 | `bitwarden` | `x86_64` |
 | `brave-bin` | `x86_64` |
+| `caelestia-cli` | `all` |
+| `caelestia-shell` | `all` |
 | `claude-desktop` | `x86_64` |
 | `code-minimap` | `x86_64` |
 | `dz-voice` | `x86_64` |
 | `ente-auth` | `x86_64` (`only_for_archs`) |
+| `font-material-symbols-rounded` | `all` |
+| `font-rubik-variable` | `all` |
 | `glaze` | `all` |
 | `helium-browser` | `x86_64` |
 | `hyprcursor` | `all` |
 | `jdownloader2` | `all` |
+| `libcava` | `all` |
 | `hyprgraphics` | `all` |
 | `hypr-darkwindow` | `all` |
 | `hyprland` | `all` |
@@ -88,10 +93,12 @@ On first refresh, accept the repo signing key prompt.
 | `hyprwire` | `all` |
 | `ip-lookup` | `all` |
 | `libspng` | `all` |
+| `m3shapes` | `all` |
 | `mahher` | `x86_64` |
 | `mysterium-vpn-desktop` | `x86_64` |
 | `mullvad-browser` | `x86_64` |
 | `mullvad-vpn` | `x86_64` |
+| `python3-materialyoucolor` | `all` |
 | `sdbus-cpp` | `all` |
 | `vesktop` | `x86_64` |
 | `zen-browser` | `x86_64`, `aarch64` |
