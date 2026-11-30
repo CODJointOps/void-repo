@@ -1,0 +1,25 @@
+diff --git a/Makefile b/Makefile
+index 7e17082..ccbe519 100644
+--- a/Makefile
++++ b/Makefile
+@@ -10,7 +10,10 @@ SRCS = $(wildcard $(SRC_DIR)/*.cpp)
+ OBJS = $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRCS))
+ DEPS = $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.d, $(SRCS))
+ 
+-INCLUDES = $(shell pkg-config --cflags pixman-1 libdrm hyprland hyprlang)
++INCLUDES = $(shell pkg-config --cflags pixman-1 libdrm hyprland hyprlang lua5.5)
++# Hyprland links Lua 5.5 statically and exports no lua_* symbols, so carry our own hidden copy.
++# Without it lua_* binds to whatever liblua the process happens to load (5.4 on Void) and corrupts the state.
++LUA_STATIC = $(shell pkg-config --variable=libdir lua5.5)/liblua5.5.a
+ 
+ 
+ TARGET = $(OUT_DIR)/hypr-darkwindow.so
+@@ -18,7 +21,7 @@ TARGET = $(OUT_DIR)/hypr-darkwindow.so
+ all: $(TARGET)
+ 
+ $(TARGET): $(OBJS)
+-	$(CXX) -shared $^ -o $@
++	$(CXX) -shared $^ $(LUA_STATIC) -Wl,--exclude-libs,ALL -o $@
+ 
+ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp $(OBJ_DIR)/%.d | $(OBJ_DIR)
+ 	$(CXX) $(INCLUDES) $(CXXFLAGS) -MT $@ -MMD -MP -MF $(OBJ_DIR)/$*.d -c $< -o $@

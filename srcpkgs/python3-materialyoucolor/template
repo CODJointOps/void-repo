@@ -1,0 +1,20 @@
+# Template file for 'python3-materialyoucolor'
+pkgname=python3-materialyoucolor
+version=3.1.0
+revision=1
+build_style=python3-pep517
+hostmakedepends="python3-setuptools python3-wheel python3-pybind11"
+makedepends="python3-devel python3-pybind11"
+depends="python3-Pillow"
+short_desc="Material You color generation algorithms for Python"
+maintainer="Rich <rich@bandaholics.cash>"
+license="MIT"
+homepage="https://github.com/T-Dynamos/materialyoucolor-python"
+distfiles="https://github.com/T-Dynamos/materialyoucolor-python/archive/refs/tags/v${version}.tar.gz"
+checksum=a946db6ecb9870386b16d345aaeaabcec6240439b46fdb294757e965a483b838
+# tests download wallpapers
+make_check=no
+
+post_install() {
+	vlicense LICENSE
+}

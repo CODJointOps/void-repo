@@ -1,0 +1,25 @@
+# Template file for 'font-material-symbols-rounded'
+pkgname=font-material-symbols-rounded
+# upstream only updates the variable font on master; version is that commit's date
+version=20261023
+revision=1
+_commit=10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7
+_url="https://raw.githubusercontent.com/google/material-design-icons/${_commit}"
+depends="font-util"
+short_desc="Material Symbols Rounded variable icon font"
+maintainer="Rich <rich@bandaholics.cash>"
+license="Apache-2.0"
+homepage="https://github.com/google/material-design-icons"
+distfiles="${_url}/variablefont/MaterialSymbolsRounded%5BFILL,GRAD,opsz,wght%5D.ttf>MaterialSymbolsRounded.ttf
+ ${_url}/LICENSE>LICENSE-material-symbols"
+checksum="7e74e36533ccee12c2b81e75bfcf3ccf123d3bb7e7e46d65d94445f23db0c97c
+ 58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+create_wrksrc=yes
+skip_extraction="MaterialSymbolsRounded.ttf LICENSE-material-symbols"
+font_dirs="/usr/share/fonts/TTF/material-symbols"
+
+do_install() {
+	vinstall "${XBPS_SRCDISTDIR}/${pkgname}-${version}/MaterialSymbolsRounded.ttf" 644 \
+		usr/share/fonts/TTF/material-symbols "MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf"
+	vlicense "${XBPS_SRCDISTDIR}/${pkgname}-${version}/LICENSE-material-symbols" LICENSE
+}

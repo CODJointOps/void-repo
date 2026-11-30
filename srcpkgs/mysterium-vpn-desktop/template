@@ -1,0 +1,31 @@
+# Template file for 'mysterium-vpn-desktop'
+pkgname=mysterium-vpn-desktop
+version=10.17.10
+revision=1
+archs="x86_64"
+hostmakedepends="tar xz"
+short_desc="Mysterium Network VPN desktop client"
+maintainer="Rich <rich@bandaholics.cash>"
+license="MIT"
+homepage="https://github.com/mysteriumnetwork/mysterium-vpn-desktop"
+changelog="https://github.com/mysteriumnetwork/mysterium-vpn-desktop/releases"
+distfiles="https://github.com/mysteriumnetwork/mysterium-vpn-desktop/releases/download/${version}/mysterium-vpn-desktop_${version}_amd64.deb"
+checksum=6970a940466e25057f1ce0e08cbd0a9fb0e8fb2d8067a7f1454bfbc20461ee29
+nopie=yes
+nostrip=yes
+
+do_extract() {
+	ar x ${XBPS_SRCDISTDIR}/${pkgname}-${version}/mysterium-vpn-desktop_${version}_amd64.deb
+	tar xf data.tar.xz
+}
+
+do_install() {
+	vmkdir opt
+	vcopy opt/MysteriumDark opt
+	vmkdir usr/share
+	vcopy usr/share/applications usr/share
+	vcopy usr/share/icons usr/share
+	vmkdir usr/bin
+	ln -s /opt/MysteriumDark/mysterium-vpn-desktop ${DESTDIR}/usr/bin/mysterium-vpn-desktop
+	vlicense opt/MysteriumDark/LICENSE.electron.txt
+}

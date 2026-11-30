@@ -1,0 +1,25 @@
+# Template file for 'caelestia-shell'
+pkgname=caelestia-shell
+# tracks Wizzard/caelestia-shell main; version is the upstream tag it is based on
+# plus the commit date, revision counts same-day commits
+version=2.5.0.20261130
+revision=1
+_commit=301fd5579da48b4ab40e9bcfa3f838e1c8bc06d5
+build_style=cmake
+configure_args="-DVERSION=${version} -DGIT_REVISION=${_commit} -DDISTRIBUTOR=Void
+ -DINSTALL_LIBDIR=lib/caelestia -DINSTALL_QMLDIR=lib/qt6/qml
+ -DINSTALL_QSCONFDIR=/etc/xdg/quickshell/caelestia"
+hostmakedepends="pkg-config qt6-base qt6-declarative-devel qt6-shadertools"
+makedepends="qt6-base-devel qt6-declarative-devel qt6-shadertools-devel
+ qt6-multimedia-devel libqalculate-devel pipewire-devel aubio-devel
+ libcava-devel libsensors-devel"
+depends="quickshell>=0.3.1 caelestia-cli m3shapes qt6-imageformats qt6-multimedia
+ ddcutil brightnessctl NetworkManager lm_sensors power-profiles-daemon swappy
+ fish-shell bash font-material-symbols-rounded font-rubik-variable"
+short_desc="Desktop shell for the Caelestia dotfiles, built on Quickshell"
+maintainer="Rich <rich@bandaholics.cash>"
+license="GPL-3.0-only"
+homepage="https://git.deadzone.lol/Wizzard/caelestia-shell"
+# api archive endpoint, the web /archive/ page sits behind the anubis bot check
+distfiles="https://git.deadzone.lol/api/v1/repos/Wizzard/caelestia-shell/archive/${_commit}.tar.gz>caelestia-shell-${_commit}.tar.gz"
+checksum=568b0931baadb2b9cff3d50800aa76f63e73a027d618ea6e56a0afa22f62443d

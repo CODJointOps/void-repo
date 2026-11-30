@@ -1,0 +1,32 @@
+# Template file for 'libcava'
+pkgname=libcava
+version=1.0.0
+revision=1
+build_style=meson
+# .incbin of config and shader files uses source-relative paths that break under LTO
+configure_args="-Dbuild_target=lib -Db_lto=false -Dinput_pipewire=enabled -Dinput_pulse=enabled
+ -Dinput_alsa=enabled -Dinput_jack=disabled -Dinput_portaudio=disabled
+ -Dinput_sndio=disabled -Dinput_oss=disabled -Doutput_sdl=disabled
+ -Doutput_sdl_glsl=disabled -Doutput_ncurses=disabled"
+hostmakedepends="pkg-config"
+makedepends="fftw-devel iniparser-devel pipewire-devel pulseaudio-devel alsa-lib-devel"
+short_desc="Console-based audio visualizer, as a library"
+maintainer="Rich <rich@bandaholics.cash>"
+license="MIT"
+homepage="https://github.com/LukashonakV/cava"
+distfiles="https://github.com/LukashonakV/cava/archive/refs/tags/${version}.tar.gz"
+checksum=437df0a29e52e555357a06238f4c5cbe6d51b5dd4225700cb7adbb19d8bb9474
+
+post_install() {
+	vlicense LICENSE
+}
+
+libcava-devel_package() {
+	depends="${sourcepkg}>=${version}_${revision} fftw-devel iniparser-devel"
+	short_desc+=" - development files"
+	pkg_install() {
+		vmove usr/include
+		vmove usr/lib/pkgconfig
+		vmove "usr/lib/*.so"
+	}
+}

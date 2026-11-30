@@ -1,0 +1,27 @@
+# Template file for 'code-minimap'
+pkgname=code-minimap
+version=0.6.8
+revision=1
+archs="x86_64"
+hostmakedepends="tar xz"
+short_desc="High performance code minimap render"
+maintainer="Rich <rich@bandaholics.cash>"
+license="MIT, Apache-2.0"
+homepage="https://github.com/wfxr/code-minimap"
+changelog="https://github.com/wfxr/code-minimap/releases"
+distfiles="https://github.com/wfxr/code-minimap/releases/download/v${version}/code-minimap_${version}_amd64.deb"
+checksum=99238bf7d610cfbebea00c7f2713da2337fcfce58628c950ae038d0e6101b3b8
+
+do_extract() {
+	ar x ${XBPS_SRCDISTDIR}/${pkgname}-${version}/code-minimap_${version}_amd64.deb
+	tar xf data.tar.xz
+}
+
+do_install() {
+	vbin usr/bin/code-minimap
+	vcompletion usr/share/bash-completion/completions/code-minimap bash
+	vcompletion usr/share/fish/vendor_completions.d/code-minimap.fish fish
+	vcompletion usr/share/zsh/vendor-completions/_code-minimap zsh
+	vlicense usr/share/doc/code-minimap/LICENSE-MIT
+	vlicense usr/share/doc/code-minimap/LICENSE-APACHE
+}

@@ -1,0 +1,24 @@
+# Template file for 'ip-lookup'
+pkgname=ip-lookup
+# upstream has no tags; version follows the template in the ip-lookup repo, _commit pins main
+version=1.5.3
+revision=1
+_commit=efb5123d8f97a3e06c5629fa3ce38f2cc5736c6f
+wrksrc=ip-lookup
+makedepends="libcurl-devel cJSON-devel"
+short_desc="An IP lookup tool"
+maintainer="Rich <rich@bandaholics.cash>"
+license="GPL-3.0-or-later"
+homepage="https://git.deadzone.lol/Wizzard/ip-lookup"
+# api archive endpoint, /archive/ on the web side sits behind the anubis bot check
+distfiles="https://git.deadzone.lol/api/v1/repos/Wizzard/ip-lookup/archive/${_commit}.tar.gz>${pkgname}-${_commit}.tar.gz"
+checksum=80c641aa6fc2579e704142aa525893b2feb2188eb8ead29b68cade785730b20f
+
+do_build() {
+	# Makefile hardcodes gcc and puts the libs in CFLAGS
+	make CC="$CC" CFLAGS="$CFLAGS $LDFLAGS -lcurl -lcjson"
+}
+
+do_install() {
+	vbin bin/ip-lookup
+}

@@ -1,0 +1,31 @@
+# Template file for 'hypr-darkwindow'
+pkgname=hypr-darkwindow
+# version is the Hyprland release this plugin build targets; the plugin ABI only
+# matches that exact Hyprland, and _commit is upstream's hyprpm.toml pin for it
+version=0.57.2
+revision=1
+_commit=fc7aaf9541435ca5c10d23be5a044838dbba4fed
+_hl_next="${version%.*}.$((${version##*.}+1))"
+hostmakedepends="pkg-config"
+makedepends="hyprland-devel aquamarine hyprcursor hyprgraphics hyprlang hyprutils
+ lua55-devel libdrm-devel pixman-devel libglvnd-devel libgbm-devel cairo-devel glslang-devel
+ libxkbcommon-devel libinput-devel eudev-libudev-devel wayland-devel libxcb-devel
+ xcb-util-errors-devel xcb-util-wm-devel"
+depends="hyprland>=${version}_1<${_hl_next}"
+short_desc="Hyprland plugin to apply custom shaders to individual windows"
+maintainer="Rich <rich@bandaholics.cash>"
+license="MIT"
+homepage="https://github.com/micha4w/Hypr-DarkWindow"
+distfiles="https://github.com/micha4w/Hypr-DarkWindow/archive/${_commit}.tar.gz"
+checksum=b3d15368f198fddb75ec32c69fa2433b48fbbf83422414b95579dfcc6c781c5f
+
+do_build() {
+	# Makefile hardcodes g++ and its own flags; LUA_STATIC by path so cross builds find the target lib
+	make CXX="$CXX" CXXFLAGS="$CXXFLAGS -fPIC --no-gnu-unique -Isrc/ -std=c++2b" \
+		LUA_STATIC="${XBPS_CROSS_BASE}/usr/lib/liblua5.5.a" ${makejobs} all
+}
+
+do_install() {
+	vinstall out/hypr-darkwindow.so 755 usr/lib/hyprland/plugins
+	vlicense LICENSE
+}

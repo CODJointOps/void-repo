@@ -1,0 +1,29 @@
+# Template file for 'font-rubik-variable'
+pkgname=font-rubik-variable
+# version is the date of the google/fonts commit that last touched ofl/rubik
+version=20261118
+revision=1
+_commit=e09ebe46ba39be6077deb3fe9a866fce278bb9f8
+_url="https://raw.githubusercontent.com/google/fonts/${_commit}/ofl/rubik"
+depends="font-util"
+short_desc="Rubik sans-serif typeface - variable"
+maintainer="Rich <rich@bandaholics.cash>"
+license="OFL-1.1"
+homepage="https://github.com/googlefonts/rubik"
+distfiles="${_url}/Rubik%5Bwght%5D.ttf>Rubik.ttf
+ ${_url}/Rubik-Italic%5Bwght%5D.ttf>Rubik-Italic.ttf
+ ${_url}/OFL.txt>OFL-rubik.txt"
+checksum="1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88
+ 08c6c4018a5ada8b517407b46897e46cf6ebb106853fbd3e89addb51d3b59c62
+ 472cbe7c25441df63e9c7864b43eb3c0f4b3df950c66a76224e6cfe1eae843fb"
+create_wrksrc=yes
+skip_extraction="Rubik.ttf Rubik-Italic.ttf OFL-rubik.txt"
+font_dirs="/usr/share/fonts/TTF/rubik"
+provides="font:sans-serif-0_1"
+
+do_install() {
+	local src="${XBPS_SRCDISTDIR}/${pkgname}-${version}"
+	vinstall "${src}/Rubik.ttf" 644 usr/share/fonts/TTF/rubik "Rubik[wght].ttf"
+	vinstall "${src}/Rubik-Italic.ttf" 644 usr/share/fonts/TTF/rubik "Rubik-Italic[wght].ttf"
+	vlicense "${src}/OFL-rubik.txt" OFL.txt
+}

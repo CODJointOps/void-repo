@@ -1,0 +1,31 @@
+# Template file for 'brave-bin'
+pkgname=brave-bin
+version=1.100.59
+revision=1
+archs="x86_64"
+hostmakedepends="tar xz"
+short_desc="Secure, fast and private web browser with ad blocker"
+maintainer="Rich <rich@bandaholics.cash>"
+license="MPL-2.0"
+homepage="https://brave.com"
+changelog="https://github.com/brave/brave-browser/releases"
+distfiles="https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb"
+checksum=eff29257c56974a79d74aa8c168d5062557da36c0c82c8c2412de70fdcb17861
+nostrip=yes
+
+do_extract() {
+	ar x ${XBPS_SRCDISTDIR}/${pkgname}-${version}/brave-browser_${version}_amd64.deb
+}
+
+do_install() {
+	tar xf data.tar.xz -C ${DESTDIR}
+
+	for size in 24 32 48 64 128 256; do
+		vmkdir usr/share/icons/hicolor/${size}x${size}/apps
+		mv ${DESTDIR}/opt/brave.com/brave/product_logo_${size}.png \
+			${DESTDIR}/usr/share/icons/hicolor/${size}x${size}/apps/brave-browser.png
+	done
+
+	# Debian/Ubuntu apt cron job
+	rm -rf ${DESTDIR}/etc ${DESTDIR}/opt/brave.com/brave/cron
+}
