@@ -70,6 +70,7 @@ On first refresh, accept the repo signing key prompt.
 | `hyprcursor` | `all` |
 | `jdownloader2` | `all` |
 | `hyprgraphics` | `all` |
+| `hypr-darkwindow` | `all` |
 | `hyprland` | `all` |
 | `hyprland-devel` | `all` |
 | `hyprland-guiutils` | `all` |
