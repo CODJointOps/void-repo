@@ -3,8 +3,8 @@ pkgname=caelestia-shell
 # tracks Wizzard/caelestia-shell main; version is the upstream tag it is based on
 # plus the commit date, revision counts same-day commits
 version=2.5.0.20261130
-revision=3
-_commit=1a8c5cdbc187d029239cddc55be92016d80542d8
+revision=4
+_commit=868b6c4092a0cada10be2e60bca4cf60ebb47cb4
 build_style=cmake
 configure_args="-DVERSION=${version} -DGIT_REVISION=${_commit} -DDISTRIBUTOR=Void
  -DINSTALL_LIBDIR=lib/caelestia -DINSTALL_QMLDIR=lib/qt6/qml
@@ -22,4 +22,4 @@ license="GPL-3.0-only"
 homepage="https://git.deadzone.lol/Wizzard/caelestia-shell"
 # api archive endpoint, the web /archive/ page sits behind the anubis bot check
 distfiles="https://git.deadzone.lol/api/v1/repos/Wizzard/caelestia-shell/archive/${_commit}.tar.gz>caelestia-shell-${_commit}.tar.gz"
-checksum=b59d5e591eb12f8d1c7fc64eec61ef3f7f786e4bc5b569993e90c4ebdbcac8ca
+checksum=5221a956edbd1a45d0195c1eba8832a171502cbc52bab4cdd42ea296ceefcd3e
