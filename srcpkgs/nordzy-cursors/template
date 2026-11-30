@@ -1,0 +1,22 @@
+# Template file for 'nordzy-cursors'
+pkgname=nordzy-cursors
+version=2.5.0
+revision=1
+wrksrc="Nordzy-cursors-${version}"
+short_desc="Nordzy cursor theme, Catppuccin Mocha and default variants (xcursor + hyprcursor)"
+maintainer="Rich <rich@bandaholics.cash>"
+license="GPL-3.0-only"
+homepage="https://github.com/guillaumeboehm/Nordzy-cursors"
+distfiles="https://github.com/guillaumeboehm/Nordzy-cursors/archive/refs/tags/v${version}.tar.gz"
+checksum=0f53ef5e09b1e60ea1b3fa261aeb034deae3dc3298d6065e76404d5e8efc8633
+
+do_install() {
+	vmkdir usr/share/icons
+	# every flavour together is ~850M, so ship Mocha (all accents, incl. lefthand) and the defaults
+	vcopy "xcursors/Nordzy-catppuccin-mocha-*" usr/share/icons
+	vcopy "xcursors/Nordzy-cursors*" usr/share/icons
+	vcopy "hyprcursors/themes/Nordzy-hyprcursors-catppuccin-mocha-*" usr/share/icons
+	vcopy "hyprcursors/themes/Nordzy-hyprcursors" usr/share/icons
+	vcopy "hyprcursors/themes/Nordzy-hyprcursors-lefthand" usr/share/icons
+	vcopy "hyprcursors/themes/Nordzy-hyprcursors-white*" usr/share/icons
+}
