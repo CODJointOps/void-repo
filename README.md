@@ -60,6 +60,7 @@ On first refresh, accept the repo signing key prompt.
 
 | Package | Archs |
 |---|---|
+| `adw-gtk3` | `all` |
 | `aquamarine` | `all` |
 | `bitwarden` | `x86_64` |
 | `brave-bin` | `x86_64` |
