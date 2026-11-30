@@ -96,6 +96,7 @@ On first refresh, accept the repo signing key prompt.
 | `m3shapes` | `all` |
 | `mahher` | `x86_64` |
 | `mysterium-vpn-desktop` | `x86_64` |
+| `nordzy-cursors` | `all` |
 | `mullvad-browser` | `x86_64` |
 | `mullvad-vpn` | `x86_64` |
 | `python3-materialyoucolor` | `all` |
