@@ -4,7 +4,7 @@
 # version tracks the build date of the jar's manifest entry and the update
 # workflow bumps it whenever the published jar changes.
 pkgname=jdownloader2
-version=2.0.20251104
+version=2.0.20261130
 revision=1
 create_wrksrc=yes
 depends="openjdk17-jre desktop-file-utils hicolor-icon-theme libXi libXtst"
@@ -15,7 +15,7 @@ maintainer="rich@bandaholics.cash"
 license="GPL-3.0-or-later"
 homepage="https://jdownloader.org/"
 distfiles="https://installer.jdownloader.org/JDownloader.jar"
-checksum=388a1d028e65cbc63933a778ddbc9267c14e7e7858389ce31a10be7308adeb40
+checksum=b288c25b308e29aa203a8b1ccd5ae50ab00752a628d86c79087864aaf7d33a0d
 skip_extraction="JDownloader.jar"
 
 do_install() {
