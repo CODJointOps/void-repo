@@ -7,10 +7,16 @@ dir="${XDG_CONFIG_HOME:-$HOME/.config}/autostart"
 case "${1:-}" in
 on)
 	mkdir -p "$dir"
-	# Login starts these in no set order. The wallpaper has to map before the widgets or it covers
-	# them (both sit on the Bottom layer on KDE), so widgets and lyrics wait a few seconds.
-	for c in wallpaper widgets lyrics; do
+	# KDE Plasma: plasmashell runs the native wallpaper plugin (and its bridge) itself, so only
+	# widgets and lyrics start, at once. Elsewhere login starts these in no set order and the
+	# wallpaper has to map before the widgets or it covers them, so widgets and lyrics wait a few seconds.
+	case ":${XDG_CURRENT_DESKTOP:-}:" in
+	*:KDE:*) kde=1 comps="widgets lyrics"; rm -f "$dir/dz-wallpaper.desktop" ;;
+	*) kde= comps="wallpaper widgets lyrics" ;;
+	esac
+	for c in $comps; do
 		case $c in wallpaper) exec="dz-$c" ;; *) exec="sh -c \"sleep 3; exec dz-$c\"" ;; esac
+		[ -n "$kde" ] && exec="dz-$c"
 		cat > "$dir/dz-$c.desktop" <<-EOF
 		[Desktop Entry]
 		Type=Application

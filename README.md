@@ -68,6 +68,7 @@ On first refresh, accept the repo signing key prompt.
 | `caelestia-shell` | `all` |
 | `claude-desktop` | `x86_64` |
 | `code-minimap` | `x86_64` |
+| `dz-desktop` | `all` |
 | `dz-voice` | `x86_64` |
 | `ente-auth` | `x86_64` (`only_for_archs`) |
 | `font-material-symbols-rounded` | `all` |
