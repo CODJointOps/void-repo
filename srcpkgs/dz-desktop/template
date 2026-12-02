@@ -5,9 +5,9 @@
 # dz_glow KWin effect, dz-kde-look). Runs on Hyprland and KDE Plasma (Wayland);
 # see README.md and plasma/README.md.
 pkgname=dz-desktop
-version=0.2.0
+version=0.2.1
 revision=1
-_commit=500d88b0908e7c0d9a517fbaa19a566cc1f46f9b
+_commit=1f6b68a833afc1b89325a9dc3997ca53136d6d0c
 hostmakedepends="qt6-shadertools"
 # cava drives the audio-reactive wallpaper (on by default; without it the
 # picture just doesn't react). The widgets' media icons need the Material
@@ -23,7 +23,7 @@ maintainer="Wizzard <rich@bandaholics.cash>"
 license="custom:Proprietary"
 homepage="https://git.deadzone.lol/Wizzard/dz-desktop"
 distfiles="https://git.deadzone.lol/Wizzard/dz-desktop/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=9f297582bfedae8ac6a9bf82da79eb92beecab0e4b3f9a5db59166819dfbee2d
+checksum=1a47cc806e61c117988d7838bc8c50440735deaa418cf3c199d9451fa8db19e7
 
 do_build() {
 	QSB=/usr/lib/qt6/bin/qsb sh scripts/build-shaders.sh
