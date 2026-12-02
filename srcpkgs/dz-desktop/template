@@ -7,19 +7,20 @@
 pkgname=dz-desktop
 version=0.1.0
 revision=1
-_commit=b374af69b936bfacd92bd586eeac90c812f65270
+_commit=d50f4a965b918ee7223638eac7e24c0d10df077f
 hostmakedepends="qt6-shadertools"
 # cava drives the audio-reactive wallpaper (on by default; without it the
 # picture just doesn't react). The widgets' media icons need the Material
 # Symbols Rounded font and the text uses Geist; neither has a template to depend
-# on, so without them Qt falls back to other fonts.
-depends="quickshell cava"
+# on, so without them Qt falls back to other fonts. dbus provides dbus-send and
+# dbus-monitor, which carry window state from KWin on KDE Plasma.
+depends="quickshell cava dbus"
 short_desc="Live shader wallpaper, synced lyrics and desktop widgets for Quickshell"
 maintainer="Wizzard <rich@bandaholics.cash>"
 license="custom:Proprietary"
 homepage="https://git.deadzone.lol/Wizzard/dz-desktop"
 distfiles="https://git.deadzone.lol/Wizzard/dz-desktop/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=aecf5a33c26b7a71dae71b5d516384eba19c1de21a85048af369b60923207b6e
+checksum=a9ee553afdb1e19af989ce4f9772efa7cca83b8d435cc5b815a6cb3214ce001c
 
 do_build() {
 	QSB=/usr/lib/qt6/bin/qsb sh scripts/build-shaders.sh
@@ -35,6 +36,9 @@ do_install() {
 		sed -i "s|@COMPONENT@|$c|" ${DESTDIR}/usr/bin/dz-$c
 	done
 	vinstall screens.js 644 usr/share/dz-desktop
+	vinstall KWinWindows.qml 644 usr/share/dz-desktop
+	vcopy kwin usr/share/dz-desktop
+	vbin ${FILESDIR}/dz-autostart
 	vinstall config.example.json 644 usr/share/dz-desktop
 	sed 's|quickshell -p @DZ@/settings|dz-settings|' switch/dz-settings.desktop.in > dz-settings.desktop
 	vinstall dz-settings.desktop 644 usr/share/applications
