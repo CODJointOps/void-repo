@@ -114,5 +114,8 @@ On first refresh, accept the repo signing key prompt.
 | `element-desktop` | `x86_64` |
 | `nsis` | `x86_64` |
 | `rustdesk` | `x86_64`, `aarch64` (glibc) |
+| `radare2` | `all` |
+| `radare2-devel` | `all` |
+| `r2mcp` | `all` |
 | `sentry-cli` | `x86_64`, `aarch64` |
 | `sentry-cli` | `x86_64`, `aarch64` |
