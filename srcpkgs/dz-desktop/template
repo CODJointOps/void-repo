@@ -1,0 +1,43 @@
+# Template file for 'dz-desktop'
+#
+# Quickshell configs, so the package is the QML tree plus compiled shaders and
+# small launchers. Runs on Hyprland and KDE Plasma (Wayland); see README.md.
+# The source repository is private: until it is public (or the tarball is a
+# release attachment like dz-voice's) the distfile only fetches with a login.
+pkgname=dz-desktop
+version=0.1.0
+revision=1
+_commit=b374af69b936bfacd92bd586eeac90c812f65270
+hostmakedepends="qt6-shadertools"
+# cava drives the audio-reactive wallpaper (on by default; without it the
+# picture just doesn't react). The widgets' media icons need the Material
+# Symbols Rounded font and the text uses Geist; neither has a template to depend
+# on, so without them Qt falls back to other fonts.
+depends="quickshell cava"
+short_desc="Live shader wallpaper, synced lyrics and desktop widgets for Quickshell"
+maintainer="Wizzard <rich@bandaholics.cash>"
+license="custom:Proprietary"
+homepage="https://git.deadzone.lol/Wizzard/dz-desktop"
+distfiles="https://git.deadzone.lol/Wizzard/dz-desktop/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
+checksum=aecf5a33c26b7a71dae71b5d516384eba19c1de21a85048af369b60923207b6e
+
+do_build() {
+	QSB=/usr/lib/qt6/bin/qsb sh scripts/build-shaders.sh
+}
+
+do_install() {
+	local c
+	vmkdir usr/share/dz-desktop
+	# cp -a via vcopy keeps each component's screens.js symlink to ../screens.js.
+	for c in wallpaper lyrics widgets settings; do
+		vcopy $c usr/share/dz-desktop
+		vbin ${FILESDIR}/dz-launcher dz-$c
+		sed -i "s|@COMPONENT@|$c|" ${DESTDIR}/usr/bin/dz-$c
+	done
+	vinstall screens.js 644 usr/share/dz-desktop
+	vinstall config.example.json 644 usr/share/dz-desktop
+	sed 's|quickshell -p @DZ@/settings|dz-settings|' switch/dz-settings.desktop.in > dz-settings.desktop
+	vinstall dz-settings.desktop 644 usr/share/applications
+	rm -f ${DESTDIR}/usr/share/dz-desktop/*/shaders/*.frag
+	vdoc README.md
+}
