@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs one dz-desktop component; extra args pass through (e.g. "ipc call wallpaper toggleEq").
+exec qs -p /usr/share/dz-desktop/@COMPONENT@ "$@"
