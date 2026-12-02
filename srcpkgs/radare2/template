@@ -1,0 +1,94 @@
+# Template file for 'radare2'
+pkgname=radare2
+version=6.2.6
+revision=1
+_r2mcp_version=1.9.0
+# pinned by subprojects/*.wrap in radare2; .gitea/scripts/update.sh syncs them
+_sdb_version=2.6.2
+_qjs_commit=b51e5278439b2fa0510fbb1f3b3dff9f0064d5d7
+_zydis_version=4.1.0
+build_wrksrc="radare2-${version}"
+build_style=meson
+configure_args="-Denable_tests=false -Duse_sys_capstone=true
+ -Duse_sys_magic=true -Duse_sys_xxhash=true
+ -Duse_ssl=true -Duse_sys_openssl=true -Duse_libuv=true
+ -Duse_sys_zlib=true -Duse_sys_zip=true -Duse_sys_lz4=true"
+hostmakedepends="pkg-config"
+makedepends="capstone-devel file-devel xxHash-devel openssl-devel libuv-devel
+ zlib-devel libzip-devel liblz4-devel"
+short_desc="Advanced command line debugger and hexadecimal editor"
+maintainer="Wizzard <rich@bandaholics.cash>"
+license="LGPL-3.0-only"
+homepage="https://www.radare.org"
+distfiles="https://github.com/radareorg/radare2/archive/${version}.tar.gz
+ https://github.com/radareorg/radare2-mcp/archive/${_r2mcp_version}.tar.gz>radare2-mcp-${_r2mcp_version}.tar.gz
+ https://github.com/radareorg/sdb/archive/${_sdb_version}.tar.gz>sdb-${_sdb_version}.tar.gz
+ https://github.com/quickjs-ng/quickjs/archive/${_qjs_commit}.tar.gz>qjs-${_qjs_commit}.tar.gz
+ https://github.com/zyantific/zydis/releases/download/v${_zydis_version}/zydis-amalgamated.tar.gz"
+checksum="ef5ae9a0785be28ff38ea61e3b1351232c068691868bab98613c67a8b7aa4872
+ c8fa0684d9d83bd39fdbe1e199f8c272cf1c161315ec96a1203b09e034e22eff
+ ca634db0bc0f85f1e65b05c576b791905422426df0f0a6d99cd4d0e1a40b1e8a
+ 34e92aefe62e06638c72fe9d13e6f0c1cf445744aa0068f7fd29afba4d31fdf9
+ aa9b82be3a37a2998bd8e16cf583bbf2b6c3d80e97dc20504169dc32ca1ced59"
+skip_extraction="zydis-amalgamated.tar.gz"
+
+case "$XBPS_TARGET_MACHINE" in
+	mips*) CFLAGS="-Os";;
+esac
+
+# radare2's meson wraps (sdb, qjs, zydis) are served from a local package cache
+# because xbps-src blocks wrap downloads.
+post_extract() {
+	mkdir -p "${wrksrc}/wrapcache"
+	mv "${wrksrc}/sdb-${_sdb_version}" "${wrksrc}/wrapcache/sdb"
+	mv "${wrksrc}/quickjs-${_qjs_commit}" "${wrksrc}/wrapcache/qjs"
+	cp "${XBPS_SRCDISTDIR}/${pkgname}-${version}/zydis-amalgamated.tar.gz" "${wrksrc}/wrapcache/"
+}
+
+pre_configure() {
+	export MESON_PACKAGE_CACHE_DIR="${wrksrc}/wrapcache"
+}
+
+# r2mcp only builds against the exact radare2 it ships with, so it is a
+# subpackage: both rebuild together and need no common/shlibs entries.
+post_install() {
+	local r2lib="${DESTDIR}/usr/lib" pfx="${wrksrc}/r2prefix" crossarg
+	if [ "$CROSS_BUILD" ]; then
+		crossarg="--cross-file=${XBPS_WRAPPERDIR}/meson/xbps_meson.cross"
+	else
+		crossarg="--native-file=${XBPS_WRAPPERDIR}/meson/xbps_meson.native"
+	fi
+	# No radare2-devel in the masterdir, so meson falls back to -Dr2_prefix,
+	# which wants every include dir it probes to exist.
+	rm -rf "$pfx"
+	mkdir -p "$pfx/include/radare2" "$pfx/radare2/include"
+	ln -s "${DESTDIR}/usr/include/libr" "$pfx/include/libr"
+	ln -s "$r2lib" "$pfx/lib"
+	cd "${wrksrc}/radare2-mcp-${_r2mcp_version}"
+	rm -rf build
+	LDFLAGS="${LDFLAGS} -Wl,-rpath-link,${r2lib}" \
+		meson setup ${crossarg} -Dr2_prefix="$pfx" . build
+	ninja -C build ${makejobs}
+	DESTDIR="${DESTDIR}" ninja -C build install
+}
+
+radare2-devel_package() {
+	depends="${makedepends} ${sourcepkg}>=${version}_${revision}"
+	short_desc+=" - development files"
+	pkg_install() {
+		vmove usr/include
+		vmove usr/lib/pkgconfig
+		vmove "usr/lib/*.so"
+	}
+}
+
+r2mcp_package() {
+	short_desc="MCP server for radare2 (r2mcp ${_r2mcp_version})"
+	homepage="https://github.com/radareorg/radare2-mcp"
+	license="MIT"
+	pkg_install() {
+		vmove usr/bin/r2mcp
+		vmove usr/bin/r2mcp-svc
+		vlicense "${wrksrc}/radare2-mcp-${_r2mcp_version}/LICENSE"
+	}
+}
